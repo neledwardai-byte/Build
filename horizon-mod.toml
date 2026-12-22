@@ -1,0 +1,8 @@
+id = "hole_grenades"
+name = "Hole Grenades"
+version = "0.1.0"
+description = "Black hole and white hole grenades."
+authors = ["you"]
+api = "0.3"
+side = "server"
+capabilities = ["players", "world"]

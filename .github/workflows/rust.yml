@@ -1,22 +1,15 @@
-name: Rust
-
-on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
-
-env:
-  CARGO_TERM_COLOR: always
-
+name: build
+on: [push, workflow_dispatch]
 jobs:
   build:
-
     runs-on: ubuntu-latest
-
     steps:
-    - uses: actions/checkout@v4
-    - name: Build
-      run: cargo build --verbose
-    - name: Run tests
-      run: cargo test --verbose
+      - uses: actions/checkout@v4
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo install --git https://github.com/horizon-rust/horizon --rev cba52f4e5d7f99c592a26823fe8727beafe6ebff cargo-horizon-mod
+      - run: cargo install --git https://github.com/namekatvna/ferrite-horizon cargo-ferrite
+      - run: cargo ferrite build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hole_grenades
+          path: target/horizon-mod/hole_grenades.hmod
